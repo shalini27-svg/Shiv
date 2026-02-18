@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Surbhi</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  font-family:'Poppins',sans-serif;
+  text-align:center;
+  color:white;
+  background: linear-gradient(135deg,#ff9a9e,#fad0c4,#fbc2eb,#a6c1ee);
+  background-size:400% 400%;
+  animation:bgMove 10s infinite alternate;
+}
+
+@keyframes bgMove{
+  0%{background-position:left;}
+  100%{background-position:right;}
+}
+
+.container{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:90%;
+}
+
+h1{
+  font-size:50px;
+  letter-spacing:4px;
+  margin:0;
+}
+
+.name{
+  font-family:'Pacifico',cursive;
+  font-size:60px;
+  text-shadow:0 0 20px rgba(255,255,255,0.8);
+  margin-bottom:10px;
+}
+
+/* PHOTO STYLE */
+.photo{
+  width:170px;
+  height:170px;
+  border-radius:50%;
+  object-fit:cover;
+  border:6px solid white;
+  box-shadow:0 0 25px rgba(255,255,255,0.9);
+  margin-bottom:20px;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow{
+  from{box-shadow:0 0 15px white;}
+  to{box-shadow:0 0 35px white;}
+}
+
+/* BUTTON */
+.btn{
+  padding:15px 35px;
+  border:none;
+  border-radius:40px;
+  font-size:18px;
+  cursor:pointer;
+  color:white;
+  background: linear-gradient(45deg,#ff758c,#ff7eb3,#ffb347);
+  background-size:200% 200%;
+  animation: gradientMove 3s infinite alternate;
+}
+
+@keyframes gradientMove{
+  0%{background-position:left;}
+  100%{background-position:right;}
+}
+
+.hidden{display:none;}
+
+/* REALISTIC CAKE */
+.cake{
+  position:relative;
+  width:220px;
+  margin:30px auto;
+}
+
+.layer{
+  width:220px;
+  height:50px;
+  background:linear-gradient(to bottom,#ff9aa2,#ff6f91);
+  border-radius:15px;
+  margin:10px 0;
+  opacity:0;
+  transform:translateY(20px);
+  transition:1s;
+  box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* icing */
+.layer::after{
+  content:"";
+  position:absolute;
+  width:220px;
+  height:15px;
+  background:white;
+  border-radius:50%;
+  top:-8px;
+}
+
+/* candle */
+.candle{
+  width:14px;
+  height:40px;
+  background:white;
+  margin:0 auto;
+  position:relative;
+  opacity:0;
+}
+
+.flame{
+  width:14px;
+  height:14px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-14px;
+  animation:flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:scale(1);}
+  to{transform:scale(1.4);}
+}
+
+/* floating */
+.float{
+  position:absolute;
+  font-size:25px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  0%{transform:translateY(100vh);}
+  100%{transform:translateY(-100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="main">
+  <h1>HAPPY BIRTHDAY</h1>
+  <div class="name">Surbhi</div>
+
+  <!-- 👉🏻 ADD HER PHOTO FILE NAME HERE -->
+  <img src="surbhi.jpg" class="photo">
+  <!-- 👉🏻 Upload surbhi.jpg to GitHub in same folder -->
+
+  <button class="btn" onclick="startSurprise()">🎉 Click to Celebrate 🎉</button>
+</div>
+
+<div id="surprise" class="hidden">
+
+  <div style="font-size:22px; margin-top:20px;">
+    May this year brings you closer to every success you secretly wishes for.
+  </div>
+
+  <div class="cake">
+      <div class="layer" id="l1"></div>
+      <div class="layer" id="l2"></div>
+      <div class="layer" id="l3"></div>
+
+      <div class="candle" id="candle">
+        <div class="flame"></div>
+      </div>
+  </div>
+
+  <div style="font-size:20px; margin-top:20px;">
+    💌 Tap Below After Cake 💌
+  </div>
+
+</div>
+</div>
+
+<!-- 👉🏻 ADD YOUR MUSIC FILE NAME HERE -->
+<audio id="music" src="birthday.mp3"></audio>
+<!-- 👉🏻 Upload birthday.mp3 to GitHub in same folder -->
+
+<script>
+
+function startSurprise(){
+  document.getElementById("main").style.display="none";
+  document.getElementById("surprise").classList.remove("hidden");
+
+  buildCake();
+  createEffects();
+
+  document.getElementById("music").play();
+}
+
+function buildCake(){
+  let layers=["l1","l2","l3"];
+  let i=0;
+  let interval=setInterval(()=>{
+    let layer=document.getElementById(layers[i]);
+    layer.style.opacity=1;
+    layer.style.transform="translateY(0)";
+    i++;
+    if(i==layers.length){
+      clearInterval(interval);
+      document.getElementById("candle").style.opacity=1;
+    }
+  },900);
+}
+
+function createEffects(){
+  for(let i=0;i<30;i++){
+    let heart=document.createElement("div");
+    heart.innerHTML="❤️";
+    heart.className="float";
+    heart.style.left=Math.random()*100+"vw";
+    document.body.appendChild(heart);
+
+    let balloon=document.createElement("div");
+    balloon.innerHTML="🎈";
+    balloon.className="float";
+    balloon.style.left=Math.random()*100+"vw";
+    balloon.style.animationDuration=(4+Math.random()*4)+"s";
+    document.body.appendChild(balloon);
+  }
+}
+
+</script>
+
+</body>
+</html>
