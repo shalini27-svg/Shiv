@@ -161,6 +161,7 @@ h1{
 
   <!-- 👉🏻 ADD HER PHOTO FILE NAME HERE -->
   <img src="surbhi.jpg" class="photo">
+  <img src="surbhi2.png" class="photo">
   <!-- 👉🏻 Upload surbhi.jpg to GitHub in same folder -->
 
   <button class="btn" onclick="startSurprise()">🎉 Click to Celebrate 🎉</button>
@@ -185,7 +186,25 @@ h1{
   <div style="font-size:20px; margin-top:20px;">
     💌 Tap Below After Cake 💌
   </div>
+<div id="hiddenMessage"
+     style="display:none; margin-top:30px; color:white;
+     font-size:18px; padding:20px; max-width:90%; margin-left:auto; margin-right:auto;">
 
+    <p>
+        Happy birthday Surbhi💖✨ <br><br>
+      On your special day, Surbhi, I just want you to know how deeply you are appreciated and cared for.
+You are not just important — you are someone who makes life feel softer, brighter, and more meaningful.
+Your smile has a way of calming storms, and your presence brings warmth that words can never fully describe.
+I truly hope this year brings you success in everything you work for, strength when things feel heavy, and happiness in even the smallest moments.
+No matter where life takes you, my good wishes will always walk beside you.
+May this year bring you closer to every dream you secretly wish for.  
+May your smile stay forever bright.  
+May success, happiness and peace follow you everywhere.  
+I’m always proud of you and always cheering for you. 🎂💫  
+Happy birthday once again.You deserve the best in this world.
+      with love
+      Shalini 
+    </p>
 </div>
 </div>
 
@@ -204,7 +223,7 @@ function startSurprise(){
 
   document.getElementById("music").play();
 }
-
+document.getElementById("hiddenMessage").style.display = "block";
 function buildCake(){
   let layers=["l1","l2","l3"];
   let i=0;
